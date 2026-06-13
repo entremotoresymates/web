@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --marron-oscuro: #5C2700;
+    --marron-medio:  #7B3A10;
+    --marron-claro:  #C47A3A;
+    --crema:         #F5EDD8;
+    --negro:         #1A1A1A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#1A1A1A] text-crema font-body antialiased;
+  }
+
+  ::selection {
+    background-color: #C47A3A;
+    color: #F5EDD8;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-marron-claro text-[#1A1A1A] font-semibold
+           px-6 py-3 rounded-full transition-all duration-200
+           hover:bg-crema hover:text-marron-oscuro hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-crema/40 text-crema
+           font-medium px-6 py-3 rounded-full transition-all duration-200
+           hover:border-marron-claro hover:text-marron-claro active:scale-95;
+  }
+
+  .section-tag {
+    @apply text-marron-claro text-xs font-semibold tracking-[0.2em] uppercase mb-3;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl leading-tight;
+  }
+
+  .road-divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-marron-claro/60 to-transparent my-2;
+  }
+}
+
+/* Scrollbar custom */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1A1A1A; }
+::-webkit-scrollbar-thumb { background: #7B3A10; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C47A3A; }
