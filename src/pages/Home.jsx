@@ -1,8 +1,8 @@
-import Hero          from '@/components/Hero'
-import Nosotros       from '@/components/Nosotros'
-import Videos         from '@/components/Videos'
-import Redes          from '@/components/Redes'
-import PrestameElAuto from '@/components/PrestameElAuto'
+import Hero from "@/components/Hero";
+import Nosotros from "@/components/Nosotros";
+import Videos from "@/components/Videos";
+import Redes from "@/components/Redes";
+import PrestameElAuto from "@/components/PrestameElAuto";
 
 export default function Home() {
   return (
@@ -13,5 +13,5 @@ export default function Home() {
       <PrestameElAuto />
       <Redes />
     </>
-  )
+  );
 }

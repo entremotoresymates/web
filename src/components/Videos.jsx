@@ -1,17 +1,9 @@
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Eye, Clock, Youtube } from 'lucide-react'
-import { LATEST_VIDEOS, CHANNEL } from '@/data/channel'
-
-const TAG_COLORS = {
-  'Test Drive':  'bg-marron-claro/20 text-marron-claro',
-  'A Fondo':     'bg-blue-500/20 text-blue-300',
-  'Comparativa': 'bg-purple-500/20 text-purple-300',
-  'Historia':    'bg-amber-500/20 text-amber-300',
-}
+import { CHANNEL } from '@/data/channel'
 
 function VideoCard({ video, index }) {
-  const tagClass = TAG_COLORS[video.tag] || 'bg-crema/10 text-crema/70'
-
   return (
     <motion.a
       href={video.url}
@@ -50,14 +42,11 @@ function VideoCard({ video, index }) {
         </div>
 
         {/* Duration badge */}
-        <span className="absolute bottom-2 right-2 bg-[#1A1A1A]/90 text-crema text-xs px-2 py-0.5 rounded font-mono">
-          {video.duration}
-        </span>
-
-        {/* Tag */}
-        <span className={`absolute top-2 left-2 text-xs px-2 py-0.5 rounded-full font-medium ${tagClass}`}>
-          {video.tag}
-        </span>
+        {video.duration && (
+          <span className="absolute bottom-2 right-2 bg-[#1A1A1A]/90 text-crema text-xs px-2 py-0.5 rounded font-mono">
+            {video.duration}
+          </span>
+        )}
       </div>
 
       {/* Info */}
@@ -80,7 +69,43 @@ function VideoCard({ video, index }) {
   )
 }
 
+function SkeletonCard() {
+  return (
+    <div className="rounded-2xl overflow-hidden bg-marron-oscuro/30 border border-white/5 animate-pulse">
+      <div className="aspect-video bg-marron-oscuro/60" />
+      <div className="p-4 space-y-3">
+        <div className="h-3 bg-marron-oscuro/60 rounded w-full" />
+        <div className="h-3 bg-marron-oscuro/60 rounded w-2/3" />
+        <div className="flex gap-4 mt-2">
+          <div className="h-2 bg-marron-oscuro/40 rounded w-12" />
+          <div className="h-2 bg-marron-oscuro/40 rounded w-16" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Videos() {
+  const [videos, setVideos] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/videos')
+      .then(res => {
+        if (!res.ok) throw new Error('API error')
+        return res.json()
+      })
+      .then(data => {
+        setVideos(data)
+        setLoading(false)
+      })
+      .catch(() => {
+        setError(true)
+        setLoading(false)
+      })
+  }, [])
+
   return (
     <section id="videos" className="bg-[#1A1A1A] py-24 px-4">
       <div className="max-w-6xl mx-auto">
@@ -114,11 +139,18 @@ export default function Videos() {
         <div className="road-divider mb-12" />
 
         {/* Grid de videos */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {LATEST_VIDEOS.map((video, i) => (
-            <VideoCard key={video.id} video={video} index={i} />
-          ))}
-        </div>
+        {error ? (
+          <p className="text-crema/40 text-sm text-center py-12">
+            No se pudieron cargar los videos. <a href={CHANNEL.youtube} target="_blank" rel="noopener noreferrer" className="underline hover:text-marron-claro">Visitá el canal</a>.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {loading
+              ? Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
+              : videos.map((video, i) => <VideoCard key={video.id} video={video} index={i} />)
+            }
+          </div>
+        )}
 
         {/* CTA final */}
         <motion.div
